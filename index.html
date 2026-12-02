@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASKCloud — Stay curious</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a class="brand" href="#home">
+            ☁ ASK<span>Cloud</span>
+        </a>
+
+        <nav>
+            <a href="#explore">Explore</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#progress">Progress</a>
+            <a href="#api">API</a>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div>
+                <p class="eyebrow">
+                    THE CLOUD-POWERED KNOWLEDGE PLATFORM
+                </p>
+
+                <h1>
+                    Stay curious.<br>
+                    <em>Keep learning.</em>
+                </h1>
+
+                <p>
+                    Discover a world of knowledge, one question
+                    at a time. Explore new topics and challenge yourself.
+                </p>
+
+                <a class="button" href="#explore">
+                    Start exploring →
+                </a>
+            </div>
+
+            <!-- Custom SVG Illustration -->
+            <svg viewBox="0 0 440 320" role="img"
+                 aria-label="Illustration of books, a globe and a cloud">
+
+                <circle cx="230" cy="155" r="135"
+                        fill="#dce5d5"/>
+
+                <circle cx="230" cy="155" r="108"
+                        fill="none" stroke="#a5b69c"
+                        stroke-dasharray="4 8"/>
+
+                <g class="float">
+
+                    <!-- Cloud -->
+                    <path d="M105 91 Q100 65 128 63
+                             Q140 30 170 53 Q199 46 204 76
+                             Q228 90 207 106 H122
+                             Q105 106 105 91"
+                          fill="#faf2df"
+                          stroke="#315c4c"
+                          stroke-width="3"/>
+
+                    <!-- Globe -->
+                    <circle cx="288" cy="133" r="64"
+                            fill="#b8cdb0"
+                            stroke="#315c4c"
+                            stroke-width="3"/>
+
+                    <ellipse cx="288" cy="133"
+                             rx="29" ry="64"
+                             fill="none"
+                             stroke="#315c4c"
+                             stroke-width="2"/>
+
+                    <path d="M224 133H352
+                             M237 98Q288 122 339 98
+                             M237 168Q288 144 339 168"
+                          fill="none"
+                          stroke="#315c4c"
+                          stroke-width="2"/>
+                </g>
+
+                <!-- Open Book -->
+                <path d="M105 215 Q175 188 230 224
+                         Q285 188 355 215 V278
+                         Q285 253 230 286
+                         Q175 253 105 278Z"
+                      fill="#f8e8c9"
+                      stroke="#315c4c"
+                      stroke-width="3"/>
+
+                <path d="M230 224V286
+                         M125 232Q180 215 212 239
+                         M125 250Q180 233 212 257
+                         M248 239Q290 215 335 232
+                         M248 257Q290 233 335 250"
+                      fill="none"
+                      stroke="#9a805b"
+                      stroke-width="3"/>
+
+                <!-- Decorative Stars -->
+                <g fill="#b88e54">
+                    <path d="M75 145l5 12 12 5-12 5-5 12
+                             -5-12-12-5 12-5z"/>
+
+                    <path d="M367 53l5 12 12 5-12 5-5 12
+                             -5-12-12-5 12-5z"/>
+                </g>
+
+            </svg>
+        </section>
+
+        <!-- Platform Statistics -->
+        <section class="stats">
+
+            <article>
+                <strong>4,157</strong>
+                <span>Questions to discover</span>
+            </article>
+
+            <article>
+                <strong>3</strong>
+                <span>Difficulty levels</span>
+            </article>
+
+            <article>
+                <strong>AWS</strong>
+                <span>Serverless technology</span>
+            </article>
+
+        </section>
+
+        <!-- Category Cards -->
+        <section>
+            <p class="eyebrow">FOLLOW YOUR CURIOSITY</p>
+            <h2>Explore by topic</h2>
+
+            <div class="topics" id="topics"></div>
+        </section>
+
+        <!-- Question Explorer -->
+        <section id="explore" class="panel">
+
+            <p class="eyebrow">QUESTION EXPLORER</p>
+            <h2>Learn something new</h2>
+
+            <div class="filters">
+
+                <label>
+                    Category
+                    <select id="category"></select>
+                </label>
+
+                <label>
+                    Difficulty
+                    <select id="difficulty">
+                        <option value="">Any difficulty</option>
+                        <option>easy</option>
+                        <option>medium</option>
+                        <option>hard</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="question">
+
+                <p id="meta" class="eyebrow">
+                    READY TO EXPLORE
+                </p>
+
+                <h3 id="question">
+                    Your next discovery awaits.
+                </h3>
+
+                <p id="answer" hidden></p>
+
+                <div class="actions">
+
+                    <button id="reveal"
+                            class="secondary" disabled>
+                        Reveal answer
+                    </button>
+
+                    <button id="next">
+                        Generate question →
+                    </button>
+
+                </div>
+
+                <p id="error" role="status"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="panel">
+
+            <p class="eyebrow">CHALLENGE YOURSELF</p>
+            <h2>Quick quiz</h2>
+
+            <p>
+                Five questions, 30 seconds each.
+                Uses the filters above.
+            </p>
+
+            <button id="start">Start quiz</button>
+
+            <div id="game" hidden>
+
+                <div class="quizhead">
+                    <strong id="round"></strong>
+                    <strong id="timer"></strong>
+                </div>
+
+                <progress id="bar" max="5" value="0">
+                </progress>
+
+                <h3 id="quizQuestion"></h3>
+
+                <div id="options"></div>
+
+                <p id="feedback" role="status"></p>
+
+                <button id="advance" hidden>
+                    Continue →
+                </button>
+
+            </div>
+
+            <div id="results" aria-live="polite"></div>
+
+        </section>
+
+        <!-- Performance Dashboard -->
+        <section id="progress" class="panel">
+
+            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+            <h2>Performance</h2>
+
+            <div class="performance">
+
+                <div id="ring" class="ring">
+                    <strong id="accuracy">0%</strong>
+                </div>
+
+                <div>
+                    <h3 id="total">0 answered</h3>
+                    <p id="correct">0 correct</p>
+
+                    <p>
+                        Progress is saved on this browser.
+                    </p>
+
+                    <button class="secondary" id="reset">
+                        Reset progress
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Cloud Architecture -->
+        <section id="api" class="panel">
+
+            <p class="eyebrow">FOR DEVELOPERS</p>
+            <h2>Built on the cloud</h2>
+
+            <div class="architecture">
+                <span>Browser</span> →
+                <span>API Gateway</span> →
+                <span>Lambda</span> →
+                <span>S3</span>
+            </div>
+
+            <p>
+                GET /question · Optional parameters:
+                category, difficulty
+            </p>
+
+            <code>
+                GET /question?category=Science&amp;difficulty=easy
+            </code>
+
+            <p>
+                Question data:
+                <a href="https://opentdb.com/">
+                    Open Trivia Database
+                </a>.
+                Dataset count reflects the validated upload.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        ASKCloud · Discover. Learn. Challenge.
+    </footer>
+
+</body>
+</html>
