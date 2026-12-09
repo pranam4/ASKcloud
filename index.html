@@ -1,316 +1,1021 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASKCloud — Stay curious</title>
+
+    <meta name="description"
+        content="ASKCloud — Secure serverless knowledge and learning platform powered by AWS.">
+
+    <title>ASKCloud — Secure Knowledge Platform</title>
+
     <link rel="stylesheet" href="style.css">
     <script defer src="script.js"></script>
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- SCROLL PROGRESS -->
+
+    <div id="scrollLine" aria-hidden="true"></div>
+
+    <!-- NAVIGATION -->
+
     <header>
-        <a class="brand" href="#home">
-            ☁ ASK<span>Cloud</span>
+
+        <a class="logo" href="#home">
+            ☁ ASKCloud
         </a>
 
         <nav>
+            <a href="#home">Overview</a>
             <a href="#explore">Explore</a>
+            <a href="#bank">Question Bank</a>
             <a href="#quiz">Quiz</a>
             <a href="#progress">Progress</a>
-            <a href="#api">API</a>
+            <a href="#security">Security</a>
+            <a href="#architecture">Architecture</a>
         </nav>
+
+        <button id="theme" aria-label="Toggle theme">
+            ◐
+        </button>
+
+        <a class="button" href="#explore">
+            Launch workspace ↗
+        </a>
+
     </header>
 
-    <main id="home">
+    <main>
 
-        <!-- Hero Section -->
-        <section class="hero">
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section id="home" class="hero">
+
             <div>
-                <p class="eyebrow">
-                    THE CLOUD-POWERED KNOWLEDGE PLATFORM
-                </p>
+
+                <small>
+                    SECURE SERVERLESS / KNOWLEDGE PLATFORM
+                </small>
 
                 <h1>
                     Stay curious.<br>
-                    <em>Keep learning.</em>
+                    <span>Keep learning.</span>
                 </h1>
 
                 <p>
                     Discover a world of knowledge, one question
-                    at a time. Explore new topics and challenge yourself.
+                    at a time. Powered by a secure AWS
+                    serverless architecture.
                 </p>
 
                 <a class="button" href="#explore">
                     Start exploring →
                 </a>
-            </div>
 
-            <!-- Custom SVG Illustration -->
-            <svg viewBox="0 0 440 320" role="img"
-                 aria-label="Illustration of books, a globe and a cloud">
-
-                <circle cx="230" cy="155" r="135"
-                        fill="#dce5d5"/>
-
-                <circle cx="230" cy="155" r="108"
-                        fill="none" stroke="#a5b69c"
-                        stroke-dasharray="4 8"/>
-
-                <g class="float">
-
-                    <!-- Cloud -->
-                    <path d="M105 91 Q100 65 128 63
-                             Q140 30 170 53 Q199 46 204 76
-                             Q228 90 207 106 H122
-                             Q105 106 105 91"
-                          fill="#faf2df"
-                          stroke="#315c4c"
-                          stroke-width="3"/>
-
-                    <!-- Globe -->
-                    <circle cx="288" cy="133" r="64"
-                            fill="#b8cdb0"
-                            stroke="#315c4c"
-                            stroke-width="3"/>
-
-                    <ellipse cx="288" cy="133"
-                             rx="29" ry="64"
-                             fill="none"
-                             stroke="#315c4c"
-                             stroke-width="2"/>
-
-                    <path d="M224 133H352
-                             M237 98Q288 122 339 98
-                             M237 168Q288 144 339 168"
-                          fill="none"
-                          stroke="#315c4c"
-                          stroke-width="2"/>
-                </g>
-
-                <!-- Open Book -->
-                <path d="M105 215 Q175 188 230 224
-                         Q285 188 355 215 V278
-                         Q285 253 230 286
-                         Q175 253 105 278Z"
-                      fill="#f8e8c9"
-                      stroke="#315c4c"
-                      stroke-width="3"/>
-
-                <path d="M230 224V286
-                         M125 232Q180 215 212 239
-                         M125 250Q180 233 212 257
-                         M248 239Q290 215 335 232
-                         M248 257Q290 233 335 250"
-                      fill="none"
-                      stroke="#9a805b"
-                      stroke-width="3"/>
-
-                <!-- Decorative Stars -->
-                <g fill="#b88e54">
-                    <path d="M75 145l5 12 12 5-12 5-5 12
-                             -5-12-12-5 12-5z"/>
-
-                    <path d="M367 53l5 12 12 5-12 5-5 12
-                             -5-12-12-5 12-5z"/>
-                </g>
-
-            </svg>
-        </section>
-
-        <!-- Platform Statistics -->
-        <section class="stats">
-
-            <article>
-                <strong>4,157</strong>
-                <span>Questions to discover</span>
-            </article>
-
-            <article>
-                <strong>3</strong>
-                <span>Difficulty levels</span>
-            </article>
-
-            <article>
-                <strong>AWS</strong>
-                <span>Serverless technology</span>
-            </article>
-
-        </section>
-
-        <!-- Category Cards -->
-        <section>
-            <p class="eyebrow">FOLLOW YOUR CURIOSITY</p>
-            <h2>Explore by topic</h2>
-
-            <div class="topics" id="topics"></div>
-        </section>
-
-        <!-- Question Explorer -->
-        <section id="explore" class="panel">
-
-            <p class="eyebrow">QUESTION EXPLORER</p>
-            <h2>Learn something new</h2>
-
-            <div class="filters">
-
-                <label>
-                    Category
-                    <select id="category"></select>
-                </label>
-
-                <label>
-                    Difficulty
-                    <select id="difficulty">
-                        <option value="">Any difficulty</option>
-                        <option>easy</option>
-                        <option>medium</option>
-                        <option>hard</option>
-                    </select>
-                </label>
-
-            </div>
-
-            <div class="question">
-
-                <p id="meta" class="eyebrow">
-                    READY TO EXPLORE
+                <p id="connection" role="status">
+                    Connecting to cloud…
                 </p>
 
-                <h3 id="question">
-                    Your next discovery awaits.
-                </h3>
+                <button id="reload">
+                    Refresh cloud data
+                </button>
 
-                <p id="answer" hidden></p>
+            </div>
 
-                <div class="actions">
+            <!-- ANIMATED METALLIC CLOUD -->
 
-                    <button id="reveal"
-                            class="secondary" disabled>
+            <div class="visual">
+
+                <div class="orbit orbit1"></div>
+                <div class="orbit orbit2"></div>
+                <div class="orbit orbit3"></div>
+
+                <div class="particles"
+                    aria-hidden="true">
+                </div>
+
+                <div class="floatlabel label1">
+                    ◉ AWS LAMBDA
+                </div>
+
+                <div class="floatlabel label2">
+                    ◇ KMS ENCRYPTION
+                </div>
+
+                <div class="floatlabel label3">
+                    ▤ DYNAMODB
+                </div>
+
+                <svg class="cloud"
+                    viewBox="0 0 400 300"
+                    aria-hidden="true">
+
+                    <defs>
+
+                        <linearGradient id="metal"
+                            x1="0" y1="0"
+                            x2="0.8" y2="1">
+
+                            <stop offset="0%"
+                                stop-color="#ffffff"/>
+
+                            <stop offset="18%"
+                                stop-color="#e8e9ed"/>
+
+                            <stop offset="42%"
+                                stop-color="#858991"/>
+
+                            <stop offset="65%"
+                                stop-color="#e9eaed"/>
+
+                            <stop offset="85%"
+                                stop-color="#777b84"/>
+
+                            <stop offset="100%"
+                                stop-color="#41444b"/>
+
+                        </linearGradient>
+
+                        <linearGradient id="cloudEdge"
+                            x1="0" y1="0"
+                            x2="0" y2="1">
+
+                            <stop offset="0%"
+                                stop-color="#ffffff"/>
+
+                            <stop offset="100%"
+                                stop-color="#777b85"/>
+
+                        </linearGradient>
+
+                        <radialGradient id="cloudShine"
+                            cx="35%" cy="20%" r="75%">
+
+                            <stop offset="0%"
+                                stop-color="#ffffff"
+                                stop-opacity=".65"/>
+
+                            <stop offset="100%"
+                                stop-color="#ffffff"
+                                stop-opacity="0"/>
+
+                        </radialGradient>
+
+                    </defs>
+
+                    <!-- CLOUD BODY WITHOUT LETTER A -->
+
+                    <path
+                        d="M100 235
+                           C20 235 15 120 95 110
+                           C110 20 240 10 275 105
+                           C380 85 410 235 310 235Z"
+                        fill="url(#metal)"
+                        stroke="url(#cloudEdge)"
+                        stroke-width="2.5"/>
+
+                    <!-- METALLIC REFLECTION -->
+
+                    <path
+                        d="M100 235
+                           C20 235 15 120 95 110
+                           C110 20 240 10 275 105
+                           C380 85 410 235 310 235Z"
+                        fill="url(#cloudShine)"/>
+
+                </svg>
+
+            </div>
+
+            <!-- LIVE STATISTICS -->
+
+            <div class="stats">
+
+                <div>
+                    <strong id="total">—</strong>
+                    Questions
+                </div>
+
+                <div>
+                    <strong id="categories">—</strong>
+                    Categories
+                </div>
+
+                <div>
+                    <strong>3</strong>
+                    Difficulty levels
+                </div>
+
+                <div>
+                    <strong>AWS</strong>
+                    Serverless
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             CATEGORY EXPLORER
+        ====================================== -->
+
+        <section id="explore">
+
+            <small>
+                01 / FOLLOW YOUR CURIOSITY
+            </small>
+
+            <h2>Explore by topic.</h2>
+
+            <p>
+                Discover new ideas across a diverse
+                collection of knowledge categories.
+            </p>
+
+            <div id="topics" class="chips"></div>
+
+            <!-- QUESTION GENERATOR -->
+
+            <div class="panel">
+
+                <small>
+                    02 / QUESTION EXPLORER
+                </small>
+
+                <h3>Learn something new.</h3>
+
+                <div class="controls">
+
+                    <label>
+                        Category
+
+                        <select id="category">
+                            <option value="">
+                                All categories
+                            </option>
+                        </select>
+
+                    </label>
+
+                    <label>
+                        Difficulty
+
+                        <select id="difficulty">
+
+                            <option value="">
+                                All levels
+                            </option>
+
+                            <option value="easy">
+                                Easy
+                            </option>
+
+                            <option value="medium">
+                                Medium
+                            </option>
+
+                            <option value="hard">
+                                Hard
+                            </option>
+
+                            <option value="unknown">
+                                Unspecified
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <div class="question">
+
+                    <small id="qmeta">
+                        READY TO EXPLORE
+                    </small>
+
+                    <h3 id="question">
+                        Your next discovery awaits.
+                    </h3>
+
+                    <p id="answer" hidden></p>
+
+                </div>
+
+                <div class="controls">
+
+                    <button id="reveal" disabled>
                         Reveal answer
                     </button>
 
-                    <button id="next">
+                    <button id="copy" disabled>
+                        Copy Q&A
+                    </button>
+
+                    <button id="favorite" disabled>
+                        ☆ Save
+                    </button>
+
+                    <button class="primary" id="generate">
                         Generate question →
                     </button>
 
                 </div>
 
-                <p id="error" role="status"></p>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             QUESTION BANK
+        ====================================== -->
+
+        <section id="bank">
+
+            <small>
+                03 / KNOWLEDGE DATABASE
+            </small>
+
+            <h2>Everything, organized.</h2>
+
+            <p>
+                Browse, search and filter your live
+                cloud question repository.
+            </p>
+
+            <div class="panel">
+
+                <div class="controls">
+
+                    <label>
+                        Search
+
+                        <input
+                            id="search"
+                            type="search"
+                            placeholder="Question, answer or category">
+
+                    </label>
+
+                    <label>
+                        Category
+
+                        <select id="bankCategory">
+                            <option value="">
+                                All categories
+                            </option>
+                        </select>
+
+                    </label>
+
+                    <label>
+                        Difficulty
+
+                        <select id="bankDifficulty">
+
+                            <option value="">
+                                All levels
+                            </option>
+
+                            <option value="easy">
+                                Easy
+                            </option>
+
+                            <option value="medium">
+                                Medium
+                            </option>
+
+                            <option value="hard">
+                                Hard
+                            </option>
+
+                            <option value="unknown">
+                                Unspecified
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+                        View
+
+                        <select id="saved">
+
+                            <option value="all">
+                                All questions
+                            </option>
+
+                            <option value="saved">
+                                Saved only
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <p id="bankCount" role="status">
+                    Loading questions…
+                </p>
+
+                <!-- QUESTION TABLE -->
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Answer</th>
+                                <th>Category</th>
+                                <th>Difficulty</th>
+                                <th>Save</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION -->
+
+                <div class="controls pagination">
+
+                    <button id="prev">
+                        ← Previous
+                    </button>
+
+                    <span id="page">
+                        Page 1
+                    </span>
+
+                    <button id="next">
+                        Next →
+                    </button>
+
+                    <label>
+                        Rows per page
+
+                        <select id="size">
+                            <option>20</option>
+                            <option>50</option>
+                            <option>100</option>
+                        </select>
+
+                    </label>
+
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Quiz Section -->
-        <section id="quiz" class="panel">
+        <!-- =====================================
+             ADVANCED QUIZ WORKSPACE
+        ====================================== -->
 
-            <p class="eyebrow">CHALLENGE YOURSELF</p>
-            <h2>Quick quiz</h2>
+        <section id="quiz">
+
+            <small>
+                04 / CHALLENGE YOURSELF
+            </small>
+
+            <h2>Master your knowledge.</h2>
 
             <p>
-                Five questions, 30 seconds each.
-                Uses the filters above.
+                Choose your challenge, test your knowledge
+                and track your improvement.
             </p>
 
-            <button id="start">Start quiz</button>
+            <div class="panel">
 
-            <div id="game" hidden>
+                <small>
+                    CUSTOM CHALLENGE
+                </small>
 
-                <div class="quizhead">
-                    <strong id="round"></strong>
-                    <strong id="timer"></strong>
+                <h3>Build your quiz.</h3>
+
+                <p>
+                    Customize your category, difficulty,
+                    question count, timer and quiz format.
+                </p>
+
+                <!-- INDEPENDENT QUIZ CONFIGURATION -->
+
+                <div class="controls quizconfig">
+
+                    <label>
+
+                        Knowledge category
+
+                        <select id="quizCategory">
+
+                            <option value="">
+                                All categories
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Difficulty level
+
+                        <select id="quizDifficulty">
+
+                            <option value="">
+                                Mixed levels
+                            </option>
+
+                            <option value="easy">
+                                Easy
+                            </option>
+
+                            <option value="medium">
+                                Medium
+                            </option>
+
+                            <option value="hard">
+                                Hard
+                            </option>
+
+                            <option value="unknown">
+                                Unspecified
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Number of questions
+
+                        <select id="quizCount">
+
+                            <option value="5">
+                                5
+                            </option>
+
+                            <option value="10">
+                                10
+                            </option>
+
+                            <option value="20">
+                                20
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Time per question
+
+                        <select id="quizTime">
+
+                            <option value="30">
+                                30 seconds
+                            </option>
+
+                            <option value="15">
+                                15 seconds
+                            </option>
+
+                            <option value="60">
+                                60 seconds
+                            </option>
+
+                            <option value="0">
+                                Untimed
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Quiz format
+
+                        <select id="quizMode">
+
+                            <option value="mcq">
+                                Multiple choice
+                            </option>
+
+                            <option value="typed">
+                                Written answer
+                            </option>
+
+                        </select>
+
+                    </label>
+
                 </div>
 
-                <progress id="bar" max="5" value="0">
-                </progress>
+                <!-- AVAILABLE QUESTIONS -->
 
-                <h3 id="quizQuestion"></h3>
+                <p id="quizAvailable" role="status">
+                    Loading quiz questions…
+                </p>
 
-                <div id="options"></div>
+                <button class="primary"
+                    id="start" disabled>
 
-                <p id="feedback" role="status"></p>
+                    Start quiz →
 
-                <button id="advance" hidden>
-                    Continue →
+                </button>
+
+                <!-- ACTIVE QUIZ -->
+
+                <div id="quizArea" hidden>
+
+                    <p id="quizMeta"></p>
+
+                    <span id="clock"></span>
+
+                    <progress
+                        id="timer"
+                        max="30"
+                        value="30">
+                    </progress>
+
+                    <h3 id="quizQuestion"></h3>
+
+                    <!-- MULTIPLE CHOICE OPTIONS -->
+
+                    <div id="choices"
+                        class="choices">
+                    </div>
+
+                    <!-- WRITTEN ANSWER MODE -->
+
+                    <form id="quizForm">
+
+                        <label>
+
+                            Your answer
+
+                            <input
+                                id="quizAnswer"
+                                autocomplete="off"
+                                placeholder="Enter your answer">
+
+                        </label>
+
+                        <button class="primary"
+                            type="submit">
+
+                            Submit answer
+
+                        </button>
+
+                    </form>
+
+                    <button id="quit" hidden>
+                        End quiz
+                    </button>
+
+                    <!-- ANSWER FEEDBACK -->
+
+                    <p id="feedback"
+                        role="status">
+                    </p>
+
+                    <button id="continue" hidden>
+                        Continue →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PERFORMANCE DASHBOARD
+        ====================================== -->
+
+        <section id="progress">
+
+            <small>
+                05 / YOUR LEARNING JOURNEY
+            </small>
+
+            <h2>Progress, visualized.</h2>
+
+            <p>
+                Understand your performance and
+                celebrate your improvement.
+            </p>
+
+            <div class="panel">
+
+                <div class="stats">
+
+                    <div>
+                        <strong id="accuracy">
+                            0%
+                        </strong>
+                        Accuracy
+                    </div>
+
+                    <div>
+                        <strong id="answered">
+                            0
+                        </strong>
+                        Answered
+                    </div>
+
+                    <div>
+                        <strong id="correct">
+                            0
+                        </strong>
+                        Correct
+                    </div>
+
+                    <div>
+                        <strong id="savedCount">
+                            0
+                        </strong>
+                        Saved
+                    </div>
+
+                </div>
+
+                <!-- ANALYTICS -->
+
+                <div class="analytics">
+
+                    <div class="ring" id="ring">
+
+                        <span id="ringText">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <small>
+                            SESSION HISTORY
+                        </small>
+
+                        <div id="history"></div>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Your learning progress is stored
+                    locally in this browser.
+                </p>
+
+                <button id="reset">
+                    Reset progress
                 </button>
 
             </div>
 
-            <div id="results" aria-live="polite"></div>
-
         </section>
 
-        <!-- Performance Dashboard -->
-        <section id="progress" class="panel">
+        <!-- =====================================
+             SECURITY SHOWCASE
+        ====================================== -->
 
-            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
-            <h2>Performance</h2>
+        <section id="security" class="dark">
 
-            <div class="performance">
+            <small>
+                06 / SECURITY BY DESIGN
+            </small>
 
-                <div id="ring" class="ring">
-                    <strong id="accuracy">0%</strong>
-                </div>
+            <h2>Trust, built in.</h2>
 
-                <div>
-                    <h3 id="total">0 answered</h3>
-                    <p id="correct">0 correct</p>
+            <p>
+                A serverless architecture designed around
+                encryption, authorization and monitoring.
+            </p>
+
+            <div class="cards">
+
+                <article>
+
+                    <small>01 / ENCRYPTION</small>
+
+                    <h3>AWS KMS</h3>
 
                     <p>
-                        Progress is saved on this browser.
+                        Customer-managed encryption key
+                        for protecting DynamoDB data
+                        at rest.
                     </p>
 
-                    <button class="secondary" id="reset">
-                        Reset progress
-                    </button>
-                </div>
+                </article>
+
+                <article>
+
+                    <small>02 / AUTHORIZATION</small>
+
+                    <h3>AWS IAM</h3>
+
+                    <p>
+                        Administrative write and delete
+                        routes require signed AWS
+                        requests.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <small>03 / ACCESS CONTROL</small>
+
+                    <h3>Least privilege</h3>
+
+                    <p>
+                        Backend permissions are designed
+                        to be limited to required database
+                        and logging operations.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <small>04 / TRANSPORT SECURITY</small>
+
+                    <h3>HTTPS</h3>
+
+                    <p>
+                        Encrypted communication between
+                        the browser and AWS API Gateway.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <small>05 / MONITORING</small>
+
+                    <h3>CloudWatch</h3>
+
+                    <p>
+                        Lambda execution logs, operational
+                        monitoring and application
+                        diagnostics.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <small>06 / AUDITING</small>
+
+                    <h3>CloudTrail</h3>
+
+                    <p>
+                        Audit records for supported AWS
+                        management events, including
+                        KMS operations.
+                    </p>
+
+                </article>
 
             </div>
 
         </section>
 
-        <!-- Cloud Architecture -->
-        <section id="api" class="panel">
+        <!-- =====================================
+             SERVERLESS ARCHITECTURE
+        ====================================== -->
 
-            <p class="eyebrow">FOR DEVELOPERS</p>
-            <h2>Built on the cloud</h2>
+        <section id="architecture">
 
-            <div class="architecture">
-                <span>Browser</span> →
-                <span>API Gateway</span> →
-                <span>Lambda</span> →
-                <span>S3</span>
+            <small>
+                07 / FOR DEVELOPERS
+            </small>
+
+            <h2>Built on the cloud.</h2>
+
+            <p>
+                A modern serverless knowledge management
+                system powered by Amazon Web Services.
+            </p>
+
+            <div class="panel">
+
+                <small>
+                    SYSTEM ARCHITECTURE
+                </small>
+
+                <h3>From browser to cloud.</h3>
+
+                <!-- ANIMATED ARCHITECTURE PIPELINE -->
+
+                <div class="pipeline">
+
+                    <b>Browser</b>
+
+                    <span>→</span>
+
+                    <b>API Gateway</b>
+
+                    <span>→</span>
+
+                    <b>Lambda</b>
+
+                    <span>→</span>
+
+                    <b>DynamoDB</b>
+
+                    <span>↔</span>
+
+                    <b>KMS</b>
+
+                </div>
+
+                <h3>API reference</h3>
+
+                <p>
+                    Explore the REST endpoints that power
+                    the ASKCloud platform.
+                </p>
+
+                <div id="routes"></div>
+
+                <p>
+                    Public read routes are available through
+                    HTTPS. Administrative write operations
+                    require IAM authorization. No AWS
+                    credentials are stored in the frontend.
+                </p>
+
+                <button id="testApi">
+                    Test random endpoint →
+                </button>
+
+                <pre id="apiResult"
+                    aria-live="polite"></pre>
+
             </div>
-
-            <p>
-                GET /question · Optional parameters:
-                category, difficulty
-            </p>
-
-            <code>
-                GET /question?category=Science&amp;difficulty=easy
-            </code>
-
-            <p>
-                Question data:
-                <a href="https://opentdb.com/">
-                    Open Trivia Database
-                </a>.
-                Dataset count reflects the validated upload.
-            </p>
 
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
     <footer>
-        ASKCloud · Discover. Learn. Challenge.
+
+        ☁ ASKCloud · Discover. Learn. Challenge.
+
+        <p>
+            Secure Serverless Question & Answer
+            Management System.
+        </p>
+
+        <p>
+            Powered by AWS Lambda, API Gateway,
+            DynamoDB and AWS KMS.
+        </p>
+
+        <p>
+            Question data:
+
+            <a href="https://opentdb.com/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Open Trivia Database
+
+            </a>
+
+            and project sample questions.
+        </p>
+
+        <p>
+            ASKCloud — Knowledge without limits.
+        </p>
+
     </footer>
 
 </body>
+
 </html>
